@@ -1,0 +1,317 @@
+import React, { useState } from 'react';
+import { Heart, GraduationCap, Coins, Briefcase, Instagram, CheckCircle, ChevronRight, MessageCircle, MapPin, Phone } from 'lucide-react';
+
+const App = () => {
+  const [formData, setFormData] = useState({ name: '', country: '', contact: '' });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert("申し込みありがとうございます！学校から連絡します。");
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-800">
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm px-4 py-3 flex justify-between items-center">
+        <div className="flex items-center gap-2">
+          <div className="bg-blue-600 p-1.5 rounded-lg">
+            <GraduationCap className="text-white w-6 h-6" />
+          </div>
+          <div className="font-bold text-xl tracking-tighter text-blue-900">TBC学院 <span className="text-blue-600">小山校</span></div>
+        </div>
+        <a href="#apply" className="hidden md:block bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-full font-bold text-sm transition-colors">
+          入学申し込み
+        </a>
+      </nav>
+
+      {/* Hero Section with Background Image */}
+      <header className="relative min-h-[80vh] flex items-center justify-center text-white px-6 py-20 overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div 
+          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transition-transform duration-1000 hover:scale-105"
+          style={{ 
+            backgroundImage: 'url("https://images.unsplash.com/photo-1523050853063-915894612264?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80")',
+          }}
+        >
+          {/* Blue tint overlay */}
+          <div className="absolute inset-0 bg-blue-900/70 mix-blend-multiply"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-blue-900/90"></div>
+        </div>
+
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md border border-white/30 text-white px-4 py-1.5 rounded-full font-bold text-sm mb-6 animate-bounce">
+            <CheckCircle size={16} className="text-yellow-400" />
+            <span>JLPT N4レベルから日本で働こう！</span>
+          </div>
+          <h1 className="text-4xl md:text-6xl font-extrabold leading-[1.2] mb-6 drop-shadow-2xl">
+            「日本で正社員になりたい」<br />
+            <span className="text-yellow-400 underline decoration-white/30 underline-offset-8">お金と将来</span>の不安を<br />
+            ここで解決しませんか？
+          </h1>
+          <p className="text-lg md:text-xl opacity-90 mb-10 max-w-2xl mx-auto leading-relaxed">
+            学費が安い。就職に強い。そして、先生がどこよりもやさしい。<br />
+            留学生の夢を、小山から全力で応援します。
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#apply" className="bg-orange-500 hover:bg-orange-600 text-white px-10 py-5 rounded-2xl font-bold text-xl shadow-2xl hover:scale-105 transition-all flex items-center justify-center gap-2">
+              入学を相談する <ChevronRight />
+            </a>
+            <a href="#features" className="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/40 text-white px-10 py-5 rounded-2xl font-bold text-xl transition-all">
+              もっと詳しく
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* Problem Section */}
+      <section className="px-6 py-20 bg-white relative overflow-hidden">
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12">
+          <div className="flex-1">
+            <h2 className="text-3xl font-bold mb-6 text-slate-900">
+              日本語学校のあと、<br />
+              <span className="text-red-500 font-black">どうすればいいか</span>悩んでいませんか？
+            </h2>
+            <div className="space-y-4">
+              {[
+                "他の専門学校は学費が高くて、親に言えない...",
+                "N4レベルだと、授業についていけるか不安...",
+                "卒業しても、ビザが取れる会社に入れるかな？"
+              ].map((text, i) => (
+                <div key={i} className="flex items-start gap-4 bg-slate-50 p-5 rounded-2xl border-l-8 border-red-400">
+                  <div className="bg-red-100 p-1 rounded-full"><span className="text-red-600 font-bold block w-5 h-5 text-center leading-5 text-sm">✕</span></div>
+                  <p className="font-bold text-slate-700">{text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="flex-1 w-full h-80 bg-slate-200 rounded-3xl overflow-hidden shadow-inner relative">
+            <img 
+              src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+              alt="悩み" 
+              className="w-full h-full object-cover opacity-80"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Solution Section (Features) */}
+      <section id="features" className="px-6 py-24 bg-blue-50">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <h2 className="text-blue-600 font-bold text-lg mb-2">FEATURES</h2>
+          <h3 className="text-3xl md:text-4xl font-black text-slate-900 mb-4">
+            TBC学院 小山校が選ばれる理由
+          </h3>
+          <p className="text-slate-600">
+            私たちは「学費」「仕事」「安心」の3つを大切にしています。
+          </p>
+        </div>
+        
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {[
+            {
+              icon: <Coins className="text-yellow-600" />,
+              bg: "bg-yellow-100",
+              title: "学費がとても安い",
+              desc: "他の専門学校より10万円以上安いケースも！アルバイトをしながら、分割払い（ぶんかつばらい）で通えます。",
+              img: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=400&q=60"
+            },
+            {
+              icon: <Briefcase className="text-green-600" />,
+              bg: "bg-green-100",
+              title: "就職率がトップクラス",
+              desc: "栃木・東京・埼玉など、有名な会社への就職をサポート。ビザの手続きも先生が手伝うから安心です。",
+              img: "https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=400&q=60"
+            },
+            {
+              icon: <Heart className="text-pink-600" />,
+              bg: "bg-pink-100",
+              title: "先生がやさしく教える",
+              desc: "「日本語がわからない」を恥ずかしがらないでください。ゆっくり、わかるまで教えるのがTBCの自慢です。",
+              img: "https://images.unsplash.com/photo-1544717297-fa15739a5447?auto=format&fit=crop&w=400&q=60"
+            }
+          ].map((f, i) => (
+            <div key={i} className="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-100 hover:translate-y-[-10px] transition-all duration-300">
+              <div className="h-48 overflow-hidden">
+                <img src={f.img} alt={f.title} className="w-full h-full object-cover" />
+              </div>
+              <div className="p-8 text-center">
+                <div className={`${f.bg} w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-inner`}>
+                  {React.cloneElement(f.icon, { size: 32 })}
+                </div>
+                <h4 className="text-xl font-bold mb-4">{f.title}</h4>
+                <p className="text-slate-600 leading-relaxed text-sm">
+                  {f.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonial Section with Background */}
+      <section className="relative py-24 px-6 text-white overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" 
+            className="w-full h-full object-cover blur-[2px]"
+          />
+          <div className="absolute inset-0 bg-blue-900/80"></div>
+        </div>
+        
+        <div className="relative z-10 max-w-4xl mx-auto">
+          <h2 className="text-2xl font-bold text-center mb-12">卒業生からのメッセージ</h2>
+          <div className="bg-white text-slate-800 p-8 md:p-12 rounded-3xl shadow-2xl relative">
+            <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-yellow-400 text-blue-900 px-6 py-2 rounded-full font-bold shadow-lg">
+              夢を叶えた先輩
+            </div>
+            <div className="flex flex-col md:flex-row items-center gap-8">
+              <div className="w-32 h-32 bg-blue-100 rounded-full flex-shrink-0 overflow-hidden border-4 border-white shadow-lg">
+                <img src="https://images.unsplash.com/photo-1543132220-3ce9ad83c6cd?auto=format&fit=crop&w=400&q=60" className="w-full h-full object-cover" />
+              </div>
+              <div className="flex-1">
+                <p className="text-xl italic font-medium leading-relaxed mb-6">
+                  「TBC学院は私の人生の転換点（てんかんてん）でした。学費が不安でしたが、相談したら奨学金のことも教えてくれました。先生たちは家族のように接してくれて、就職が決まったときは一緒に泣いて喜んでくれました！」
+                </p>
+                <div className="border-t border-slate-100 pt-4 flex items-center justify-between">
+                  <div>
+                    <p className="font-bold text-lg">Nguyen Van A さん</p>
+                    <p className="text-sm text-slate-500 underline decoration-blue-200 underline-offset-4">ベトナム出身 / 2023年 IT学科卒業</p>
+                  </div>
+                  <div className="hidden sm:block text-slate-200 font-serif text-8xl">”</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SNS Section */}
+      <section className="py-20 text-center bg-white px-6">
+        <div className="max-w-xl mx-auto">
+          <h3 className="text-2xl font-bold mb-4">学校の「いま」を見よう</h3>
+          <p className="text-slate-500 mb-10">イベントや授業の様子をInstagramで公開中！</p>
+          <div className="flex justify-center gap-8">
+            <a href="#" className="flex flex-col items-center gap-3 group">
+              <div className="w-20 h-20 bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 rounded-[2rem] flex items-center justify-center text-white shadow-xl group-hover:scale-110 transition-transform duration-300">
+                <Instagram size={40} />
+              </div>
+              <span className="font-bold text-slate-700">Instagram</span>
+            </a>
+            <a href="#" className="flex flex-col items-center gap-3 group">
+              <div className="w-20 h-20 bg-[#06C755] rounded-[2rem] flex items-center justify-center text-white shadow-xl group-hover:scale-110 transition-transform duration-300">
+                <MessageCircle size={40} />
+              </div>
+              <span className="font-bold text-slate-700">LINE相談</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Form Section */}
+      <section id="apply" className="relative py-24 px-6 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" 
+            className="w-full h-full object-cover grayscale opacity-10"
+          />
+          <div className="absolute inset-0 bg-blue-700"></div>
+        </div>
+        
+        <div className="relative z-10 max-w-5xl mx-auto flex flex-col md:flex-row gap-12 items-center text-white">
+          <div className="flex-1 text-center md:text-left">
+            <h2 className="text-4xl font-black mb-6">まずは、<br />お話ししましょう。</h2>
+            <p className="text-xl opacity-90 mb-8 leading-relaxed">
+              「自分でも入れるかな？」<br />
+              「学費はいくらくらいかな？」<br />
+              不安なことを、やさしい先生に相談してください。
+            </p>
+            <div className="space-y-4">
+              <div className="flex items-center gap-3 justify-center md:justify-start bg-white/10 p-3 rounded-xl border border-white/20">
+                <Phone size={20} className="text-yellow-400" />
+                <span className="font-bold">0285-xx-xxxx (平日 9:00 - 18:00)</span>
+              </div>
+              <div className="flex items-center gap-3 justify-center md:justify-start bg-white/10 p-3 rounded-xl border border-white/20">
+                <MapPin size={20} className="text-yellow-400" />
+                <span className="font-bold text-sm">栃木県小山市 (小山駅から歩いてすぐ)</span>
+              </div>
+            </div>
+          </div>
+          
+          <div className="flex-1 w-full max-w-md">
+            <form onSubmit={handleSubmit} className="bg-white text-slate-800 p-8 rounded-[2.5rem] shadow-2xl relative">
+              <div className="absolute -top-4 -right-4 bg-yellow-400 text-blue-900 font-bold px-4 py-2 rounded-lg shadow-lg rotate-12">
+                最短1分!
+              </div>
+              <div className="mb-5">
+                <label className="block text-sm font-bold mb-2 text-slate-600 tracking-tight">なまえ（Full Name）</label>
+                <input 
+                  type="text" 
+                  placeholder="例：Tanaka Taro" 
+                  className="w-full px-5 py-4 rounded-2xl border-2 border-slate-100 focus:border-blue-500 focus:bg-white outline-none transition-all bg-slate-50"
+                  required
+                />
+              </div>
+              <div className="mb-5">
+                <label className="block text-sm font-bold mb-2 text-slate-600">国籍（Country）</label>
+                <input 
+                  type="text" 
+                  placeholder="例：Vietnam / Nepal" 
+                  className="w-full px-5 py-4 rounded-2xl border-2 border-slate-100 focus:border-blue-500 outline-none transition-all bg-slate-50"
+                  required
+                />
+              </div>
+              <div className="mb-8">
+                <label className="block text-sm font-bold mb-2 text-slate-600 text-xs">連絡先（LINE ID または 電話番号）</label>
+                <input 
+                  type="text" 
+                  placeholder="090-0000-0000" 
+                  className="w-full px-5 py-4 rounded-2xl border-2 border-slate-100 focus:border-blue-500 outline-none transition-all bg-slate-50"
+                  required
+                />
+              </div>
+              <button type="submit" className="w-full bg-orange-500 hover:bg-orange-600 text-white font-extrabold py-5 rounded-2xl text-xl transition-all shadow-xl hover:shadow-orange-500/20 flex items-center justify-center gap-2 group">
+                先生に相談する <ChevronRight className="group-hover:translate-x-1 transition-transform" />
+              </button>
+              <p className="text-[10px] text-center mt-6 text-slate-400">
+                ※個人情報は学校の入学手続きのみに使用します。
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-white pt-20 pb-10 px-6">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 mb-12">
+          <div>
+            <div className="flex items-center gap-2 mb-4">
+              <div className="bg-blue-600 p-1.5 rounded-lg">
+                <GraduationCap className="text-white w-5 h-5" />
+              </div>
+              <div className="font-bold text-xl tracking-tighter">TBC学院 <span className="text-blue-500">小山校</span></div>
+            </div>
+            <p className="text-slate-400 text-sm leading-relaxed max-w-sm italic">
+              私たちは留学生一人ひとりの「日本で成功したい」という気持ちに寄り添います。小山校で一緒に未来を創りましょう。
+            </p>
+          </div>
+          <div className="flex flex-col md:items-end gap-2 text-slate-400 text-sm italic">
+            <div className="flex items-center gap-2"><MapPin size={16} /> 栃木県小山市〇〇町 1-2-3 (小山駅徒歩5分)</div>
+            <div className="flex items-center gap-2"><Phone size={16} /> 0285-xx-xxxx</div>
+          </div>
+        </div>
+        <div className="max-w-6xl mx-auto border-t border-slate-800 pt-8 text-center text-xs text-slate-500">
+          &copy; 2024 TBC GAKUIN OYAMA (FAKE PROJECT). All rights reserved.
+        </div>
+      </footer>
+
+      {/* Sticky Mobile CTA */}
+      <div className="fixed bottom-4 left-4 right-4 z-50 md:hidden">
+        <a href="#apply" className="flex items-center justify-center gap-2 bg-orange-500 text-white font-black py-4 rounded-2xl shadow-[0_10px_30px_rgba(249,115,22,0.4)] text-lg active:scale-95 transition-all">
+          <MessageCircle size={24} /> 入学の相談をする
+        </a>
+      </div>
+    </div>
+  );
+};
+
+export default App;
